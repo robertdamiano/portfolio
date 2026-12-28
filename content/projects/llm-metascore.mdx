@@ -1,6 +1,6 @@
 ---
 title: LLM Metascore
-summary: Aggregated rankings of top LLM creators from multiple live sources with caching and resilience.
+summary: The Artificial Analysis Intelligence and Coding Agent indexes on one mobile-friendly page, rebuilt daily.
 featured: false
 liveUrl: https://llm-metascore.web.app/
 repoUrl: https://github.com/robertdamiano/llm-metascore
@@ -8,15 +8,14 @@ repoUrl: https://github.com/robertdamiano/llm-metascore
 
 ## Overview
 
-A Next.js web app that fetches and aggregates live rankings/benchmarks across multiple sources (HTML + CSV), producing an overall metascore with clear source health status.
+A static page that shows the Artificial Analysis Intelligence Index and Coding Agent Index, using OpenRouter's benchmarks API.
 
 ## Technical highlights
 
-- Multi-source ingestion with retry/backoff and graceful degradation
-- Firestore caching with scheduled refreshes
-- Explicit aggregation rules (dense ranks, coverage filtering, missing-in-source penalty)
-- Admin override panel for manual adjustments
+- A daily GitHub Actions job fetches the scores, renders plain HTML and deploys to Firebase Hosting
+- No framework, server or database
+- A bad or short API response fails the run, so the last good page stays live
 
 ## Hard parts
 
-The hardest part was robustly parsing real-world web pages across sources without a headless browser, while still keeping the system resilient when individual sources fail or change structure.
+Deciding what to remove. The first version scraped several leaderboards and blended them. This one shows the two numbers that are actually useful.
