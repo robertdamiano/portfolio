@@ -14,11 +14,7 @@ Personal portfolio site at `robertdamiano-dev.web.app`.
    ```bash
    npm install
    ```
-2. (Optional) Copy env template:
-   ```bash
-   cp .env.local.example .env.local
-   ```
-3. Start the dev server:
+2. Start the dev server:
    ```bash
    npm run dev
    ```
