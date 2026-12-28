@@ -39,6 +39,22 @@ function mdxPath(name: CollectionName, slug: string) {
   return path.join(collectionDir(name), `${slug}.mdx`);
 }
 
+// Only a missing file means "not found". Parse errors must fail the build.
+async function readMdx(name: CollectionName, slug: string) {
+  let raw: string;
+  try {
+    raw = await fs.readFile(mdxPath(name, slug), "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+
+  const { content, data } = matter(raw);
+  if (!data.title) throw new Error(`Missing title in content/${name}/${slug}.mdx`);
+
+  return { content, frontmatter: data as CollectionFrontmatter };
+}
+
 export async function getCollectionSlugs(name: CollectionName): Promise<string[]> {
   const entries = await fs.readdir(collectionDir(name), { withFileTypes: true });
   return entries
@@ -48,24 +64,11 @@ export async function getCollectionSlugs(name: CollectionName): Promise<string[]
 }
 
 export async function getCollectionItem(name: CollectionName, slug: string): Promise<CollectionListItem | null> {
-  try {
-    const raw = await fs.readFile(mdxPath(name, slug), "utf8");
-    const { data } = matter(raw);
-    const frontmatter = data as Partial<CollectionFrontmatter>;
-    if (!frontmatter.title) return null;
+  const mdx = await readMdx(name, slug);
+  if (!mdx) return null;
 
-    return {
-      slug,
-      title: frontmatter.title,
-      summary: frontmatter.summary,
-      date: frontmatter.date,
-      featured: frontmatter.featured,
-      liveUrl: frontmatter.liveUrl,
-      repoUrl: frontmatter.repoUrl,
-    };
-  } catch {
-    return null;
-  }
+  const { title, summary, date, featured, liveUrl, repoUrl } = mdx.frontmatter;
+  return { slug, title, summary, date, featured, liveUrl, repoUrl };
 }
 
 export async function getCollectionItems(name: CollectionName): Promise<CollectionListItem[]> {
@@ -81,29 +84,22 @@ export async function getCollectionItems(name: CollectionName): Promise<Collecti
 }
 
 export async function renderMdxItem(name: CollectionName, slug: string) {
-  try {
-    const raw = await fs.readFile(mdxPath(name, slug), "utf8");
-    const { content, data } = matter(raw);
-    const frontmatter = data as CollectionFrontmatter;
+  const mdx = await readMdx(name, slug);
+  if (!mdx) return null;
 
-    if (!frontmatter?.title) return null;
-
-    const compiled = await compileMDX({
-      source: content,
-      components: mdxComponents,
-      options: {
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeSlug],
-        },
+  const compiled = await compileMDX({
+    source: mdx.content,
+    components: mdxComponents,
+    options: {
+      mdxOptions: {
+        remarkPlugins: [remarkGfm],
+        rehypePlugins: [rehypeSlug],
       },
-    });
+    },
+  });
 
-    return {
-      frontmatter,
-      content: compiled.content,
-    };
-  } catch {
-    return null;
-  }
+  return {
+    frontmatter: mdx.frontmatter,
+    content: compiled.content,
+  };
 }
