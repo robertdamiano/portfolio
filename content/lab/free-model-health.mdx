@@ -1,0 +1,25 @@
+---
+title: Free model health
+summary: Which free OpenCode Zen and OpenRouter models are up right now, with their scores.
+date: 2027-01-01
+---
+
+[Open the free models page](https://llm-metascore.web.app/free)
+
+## What it does
+
+- Lists free models from OpenCode Zen and OpenRouter separately
+- Shows health, context size and tool support for each
+- Adds Artificial Analysis intelligence and coding agent scores where they exist
+
+## How it works
+
+- OpenRouter health loads live in the browser
+- The OpenCode status feed blocks browsers, so it is captured each time the site is built
+- A scheduled GitHub Actions job builds the site, with no server or database
+
+## Limits
+
+- Zen status can be hours old, because GitHub often runs scheduled jobs late. The page shows when it was checked.
+- Zen scores are matched by model name only
+- Many free models have no score
