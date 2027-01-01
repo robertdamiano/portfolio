@@ -9,7 +9,7 @@ export default async function LabPage() {
     <div className="space-y-6">
       <div className="space-y-2">
         <h1 className="font-mono text-3xl font-semibold">Lab</h1>
-        <p className="text-sm text-muted">Small experiments and prototypes living inside the portfolio.</p>
+        <p className="text-sm text-muted">Small experiments and prototypes.</p>
       </div>
 
       <ul className="space-y-3">
