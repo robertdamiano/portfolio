@@ -1,6 +1,6 @@
 ---
 title: LLM Metascore
-summary: The Artificial Analysis Intelligence and Coding Agent indexes on one mobile-friendly page, rebuilt daily.
+summary: The Artificial Analysis Intelligence and Coding Agent indexes on one mobile-friendly page, plus a health check for free models.
 featured: false
 liveUrl: https://llm-metascore.web.app/
 repoUrl: https://github.com/robertdamiano/llm-metascore
@@ -10,9 +10,12 @@ repoUrl: https://github.com/robertdamiano/llm-metascore
 
 A static page that shows the Artificial Analysis Intelligence Index and Coding Agent Index, using OpenRouter's benchmarks API.
 
+A [free models page](https://llm-metascore.web.app/free) shows which free OpenCode Zen and OpenRouter models are up right now.
+
 ## Technical highlights
 
-- A daily GitHub Actions job fetches the scores, renders plain HTML and deploys to Firebase Hosting
+- A scheduled GitHub Actions job fetches the scores, renders plain HTML and deploys to Firebase Hosting
+- OpenRouter health loads live in the browser, and the one feed that blocks browsers is captured at build time
 - No framework, server or database
 - A bad or short API response fails the run, so the last good page stays live
 
