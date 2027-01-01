@@ -1,22 +1,22 @@
 ---
 title: Bell Driver Education
-summary: Marketing website for a Toronto driving school established in 1954, deployed on Firebase Hosting.
+summary: Marketing website and online registration workflow for a Toronto driving school established in 1954, deployed on Firebase Hosting.
 featured: true
-liveUrl: https://www.belldriver.ca/
+liveUrl: https://belldriver.ca/
 repoUrl: https://github.com/robertdamiano/belldriver-site
 ---
 
 ## Overview
 
-A static marketing website for Bell Driver Education Inc., a ministry-approved driving school serving the Greater Toronto Area since 1954. The site features a testimonial carousel, service area highlights, course breakdowns, and a fully responsive layout.
+A static website for Bell Driver Education Inc., a ministry-approved driving school serving the Greater Toronto Area since 1954. It pairs course information, service areas, pricing, and testimonials with an online student registration flow that generates a printable PDF matching the school's paper form.
 
 ## Technical highlights
 
-- Static HTML/CSS/JS with no framework overhead
-- Firebase Hosting for fast global delivery
-- GitHub Actions CI/CD pipeline for automatic deploys on push to main
-- Responsive design covering mobile through desktop
+- Plain HTML/CSS/JS with no framework overhead, deployed on Firebase Hosting via GitHub Actions
+- Client-side PDF generation (jsPDF, loaded on submit) matching Bell's paper registration layout, uploaded to Firebase Storage
+- Form delivery through EmailJS directly to the school's inbox, with regional routing
+- Single-file course schedule (`courses.js`) driving both the Schedule page and registration date picker
 
 ## Hard parts
 
-The main challenge was structuring a content-heavy site to feel modern and scannable while preserving all the detail a prospective student needs — course formats, service areas, pricing, and testimonials — without reaching for a framework or CMS.
+Matching a legacy paper registration form down to its fields and spacing entirely in the browser, without adding a backend server or paid Cloud Functions, while delivering submissions directly to the client's inbox.
